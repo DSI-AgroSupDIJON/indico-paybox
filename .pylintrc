@@ -1,0 +1,29 @@
+[MASTER]
+init-hook=
+    try: import pylint_venv
+    except ImportError: pass
+    else: pylint_venv.inithook()
+load-plugins=pylint_pytest,pylint.extensions.typing
+
+[MESSAGES CONTROL]
+
+disable =
+    invalid-name,
+    missing-class-docstring,
+    missing-function-docstring,
+    too-few-public-methods
+enable =
+    useless-suppression
+
+max-args = 10
+max-locals = 20
+max-returns = 10
+
+[DESIGN]
+max-attributes = 12
+
+[FORMAT]
+max-line-length = 88
+
+[SIMILARITIES]
+min-similarity-lines=10

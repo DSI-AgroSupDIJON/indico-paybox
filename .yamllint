@@ -1,0 +1,81 @@
+rules:
+  # On sépare toujours les accolades de leur contenu, mais sans plus.
+  # Si elles sont vides, on autorise l'absence d'espaces.
+  braces: &braces_config
+    min-spaces-inside: 1
+    max-spaces-inside: 1
+    min-spaces-inside-empty: 0
+    max-spaces-inside-empty: 1
+  # Règle identique pour les crochets.
+  brackets: *braces_config
+  # Pas d'espace avant le colon, et un seul après.
+  colons:
+    max-spaces-before: 0
+    max-spaces-after: 1
+  # On autorise soit 0, soit 1 espace avant une virgule ; par contre il doit y
+  # avoir un espace (et un seul) après.
+  commas:
+    max-spaces-before: 1
+    min-spaces-after: 1
+    max-spaces-after: 1
+  # Les commentaires devraient toujours commencer par un espace, sauf si c'est
+  # un shebang. Si le commentaire suit du contenu, il devrait y avoir au moins
+  # 4 espaces de séparation.
+  comments:
+    require-starting-space: true
+    ignore-shebangs: true
+    min-spaces-from-content: 1
+  # L'indentation des commentaires est vérifiée mais ne génère que des warnings
+  # afin de permettre les fragments de YAML désactivés via e.g. s/^/#/
+  comments-indentation: { level: warning }
+  # On ne veut pas de '---' en fin de fichier.
+  document-end: { present: false }
+  # On ne veut ni interdire, ni forcer la présence du préfixe '---'
+  document-start: disable
+  # On n'autorise que deux sauts de ligne consécutifs, maximum. Il ne doit pas y
+  # en avoir en début ou en fin de fichier.
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 0
+  # On interdit les valeurs vides, car elles peuvent induire en erreur au niveau
+  # de l'indentation. Et puis dans une valeur en ligne, c'est très difficile à
+  # lire (par exemple { a:1 , b: , c: , d:2 })
+  empty-values:
+    forbid-in-block-mappings: true
+    forbid-in-flow-mappings: true
+  # Après un tiret de liste, il doit y avoir un espace et un seul.
+  hyphens: { max-spaces-after: 1 }
+  # Indentation avec deux espaces, et les listes doivent être décallées
+  # par rapport à leurs parents.
+  indentation:
+    spaces: 2
+    indent-sequences: true
+  # On vérifie l'absence de doublons de clés, mais on n'impose pas que les clés
+  # soient triées.
+  key-duplicates: enable
+  key-ordering: disable
+  # On aurait préféré une longueur raisonnable de 88 caractères.
+  # Malheureusement, le robot Renovate est susceptible de générer de très
+  # longues lignes en fixant les versions des actions dans les scripts CI/CD.
+  line-length:
+    max: 120
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+  # Il doit y avoir une fin de ligne en fin de fichier.
+  new-line-at-end-of-file: enable
+  # Les fins de lignes doivent être au format UNIX.
+  new-lines:
+    type: unix
+  # On ne vérifie pas les valeurs octales
+  octal-values: disable
+  # On veut n'avoir de quotes que s'il y en a vraiment besoin, et on ne veut
+  # utiliser que des simples quotes.
+  quoted-strings:
+    required: only-when-needed
+    quote-type: single
+  # On vérifie qu'il n'y a pas d'espaces en fin de ligne
+  trailing-spaces: enable
+  # On se méfie des valeurs de type Yes/No/On/Off/... qui pourraient être
+  # des booléens mais c'est pas sur.
+  truthy: { allowed-values: [ 'true' , 'false' ] }

@@ -1,0 +1,101 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: indico-plugin-payment-paybox 3.3.3\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-02-23 12:05+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: indico_payment_paybox/controllers.py:110
+msgid "Your payment request has been processed."
+msgstr ""
+
+#: indico_payment_paybox/controllers.py:118
+msgid "You cancelled the payment process."
+msgstr ""
+
+#: indico_payment_paybox/plugin.py:24
+msgid "API URL"
+msgstr ""
+
+#: indico_payment_paybox/plugin.py:24
+msgid "URL of the Paybox HTTP API."
+msgstr ""
+
+#: indico_payment_paybox/plugin.py:25 indico_payment_paybox/plugin.py:31
+msgid "Business"
+msgstr ""
+
+#: indico_payment_paybox/plugin.py:26
+msgid ""
+"The default Paybox ID or email address associated with a Paybox account. "
+"Event managers will be able to override this."
+msgstr ""
+
+#: indico_payment_paybox/plugin.py:33
+msgid "The Paybox ID or email address associated with a Paybox account."
+msgstr ""
+
+#: indico_payment_paybox/util.py:23
+msgid "Invalid email address / paybox ID"
+msgstr ""
+
+#: indico_payment_paybox/templates/event_payment_form.html:1
+msgid ""
+"Clicking on the <strong>Pay Now</strong> button will redirect you to the "
+"Paybox site in order to complete your payment."
+msgstr ""
+
+#: indico_payment_paybox/templates/event_payment_form.html:7
+msgid "First name"
+msgstr ""
+
+#: indico_payment_paybox/templates/event_payment_form.html:9
+msgid "Last name"
+msgstr ""
+
+#: indico_payment_paybox/templates/event_payment_form.html:11
+msgid "Total amount"
+msgstr ""
+
+#: indico_payment_paybox/templates/event_payment_form.html:17
+msgid "Pay Now"
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:6
+msgid "Transaction ID"
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:8
+msgid "Invoice ID"
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:10
+msgid "Payer e-mail"
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:19
+msgid ""
+"The paid amount does not match the required amount. Please contact the "
+"registrant to solve the issue."
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:22
+msgid "Paid:"
+msgstr ""
+
+#: indico_payment_paybox/templates/transaction_details.html:26
+msgid "Required:"
+msgstr ""
+

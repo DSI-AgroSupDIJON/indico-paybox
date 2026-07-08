@@ -1,0 +1,39 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Ne pas autoriser l'ajout de gros fichiers
+      - id: check-added-large-files
+      # Éviter conflits potentiels sur systèmes de fichiers insensibles à la casse
+      - id: check-case-conflict
+      # Éviter de laisser des indicateurs de conflits
+      - id: check-merge-conflict
+      # On veut toujours avoir des fins de ligne UNIX
+      - id: mixed-line-ending
+        args: [ --fix=lf ]
+      # On ne veut pas d'espaces de fin de ligne, sauf dans les fichiers Markdown
+      # où ça a potentiellement un sens.
+      - id: trailing-whitespace
+        args: [ --markdown-linebreak-ext=md ]
+      # Vérifier les fichiers TOML
+      - id: check-toml
+      # Éviter les instructions Python de débogage
+      - id: debug-statements
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      # Validation du YAML
+      - id: yamllint
+        types: [ file ]
+        files: ^(.*\.ya?ml(\.example)?|\.yamllint)$
+  - repo: https://github.com/psf/black
+    rev: 26.5.1
+    hooks:
+      # Formattage du code Python
+      - id: black
+        args: [ -l , '88' ]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      # Détection des secrets avant commit
+      - id: gitleaks
